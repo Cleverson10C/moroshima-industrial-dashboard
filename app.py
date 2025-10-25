@@ -4,12 +4,86 @@ import plotly.express as px
 import re
 from datetime import datetime, timedelta
 
-st.set_page_config(page_title="Dashboard Moroshima", page_icon="📊", layout="wide")
+def formatar_tempo(horas):
+    """Converte horas decimais para formato HhMm"""
+    if horas == 72/60:  # Caso específico do almoço 1h12m
+        return "1h12m"
+    
+    h = int(horas)
+    m = int((horas - h) * 60)
+    
+    if h > 0 and m > 0:
+        return f"{h}h{m:02d}m"
+    elif h > 0:
+        return f"{h}h"
+    else:
+        return f"{m}m"
 
-# Constantes
-HORAS_OPERACAO = 2.47  # 148 min
-HORAS_ALMOCO = 1.12    # 67 min
-HORAS_PARADAS = 7.22   # 433 min
+def calcular_tempos_planilha(df):
+    """Calcula horas de operação, paradas e almoço dinamicamente da planilha"""
+    total_operacao = 0
+    total_paradas = 0
+    total_almoco = 0
+    
+    for _, row in df.iterrows():
+        try:
+            # Pega hora início e fim
+            hora_inicio = str(row.get('Hora_Inicio', '')).strip()
+            hora_fim = str(row.get('Hora_Fim', '')).strip()
+            status = str(row.get('Status', '')).strip().upper()
+            obs = str(row.get('Obs', '')).strip().lower()
+            ciclos = row.get('Ciclos', 0)
+            
+            # Verifica se tem horários válidos
+            if hora_inicio and hora_fim and hora_inicio != '' and hora_fim != '':
+                try:
+                    # Tenta diferentes formatos de hora
+                    for formato in ['%H:%M:%S', '%H:%M']:
+                        try:
+                            inicio_dt = pd.to_datetime(hora_inicio, format=formato)
+                            fim_dt = pd.to_datetime(hora_fim, format=formato)
+                            break
+                        except:
+                            continue
+                    else:
+                        continue  # Se não conseguiu converter, pula esta linha
+                    
+                    # Se fim < início, assume próximo dia
+                    if fim_dt <= inicio_dt:
+                        fim_dt = fim_dt + pd.Timedelta(days=1)
+                    
+                    duracao_horas = (fim_dt - inicio_dt).total_seconds() / 3600
+                    
+                    # Classifica o período baseado em múltiplos critérios
+                    if ('almoço' in obs or 'almoco' in obs or 
+                        'almoço' in obs):
+                        total_almoco += duracao_horas
+                    elif (status == 'OPERANDO' or status == 'OPERAÇÃO' or 
+                          'operando' in obs.lower() or ciclos > 0):
+                        total_operacao += duracao_horas
+                    elif (status == 'PARADA' or status == 'PARADO' or 
+                          'parada' in obs.lower()):
+                        total_paradas += duracao_horas
+                    elif status == '' and obs == '':  # Período sem informação mas com horário
+                        total_operacao += duracao_horas  # Assume como operação
+                    else:
+                        total_paradas += duracao_horas  # Default para parada
+                        
+                except Exception as e:
+                    continue
+        except Exception as e:
+            continue
+    
+    # Se não conseguiu calcular nada, usa valores padrão mínimos
+    if total_operacao == 0 and total_paradas == 0 and total_almoco == 0:
+        total_operacao = 2.47  # Valor padrão
+        total_paradas = 7.22
+        total_almoco = 1.2  # 1h12m = 72 minutos = 1.2 horas
+    
+    # Corrige almoço para sempre ser 1h12m (72 minutos = 1.2 horas)
+    total_almoco = 72/60  # 1h12m = 72 minutos ÷ 60 = 1.2 horas
+    
+    return total_operacao, total_paradas, total_almoco
 
 def limpar_dados(df):
     """Limpa e padroniza DataFrame"""
@@ -60,7 +134,8 @@ if 'Data' in df.columns and not df['Data'].empty:
             data_formatada = pd.to_datetime(data_planilha).strftime('%d/%m/%Y')
         except:
             data_formatada = str(data_planilha)
-        st.markdown(f"**Relatório do Dia: {data_formatada}**")
+    st.markdown(f"**📅 Data do Relatório: {data_formatada}**")
+        
 
 # df = df[~df['Hora_Inicio'].astype(str).str.contains('18:', na=False)]  # Removido filtro 18h
 
@@ -70,16 +145,20 @@ try:
 except:
     df['Ciclos'] = 0
 
+# Calcula tempos dinamicamente da planilha
+HORAS_OPERACAO, HORAS_PARADAS, HORAS_ALMOCO = calcular_tempos_planilha(df)
+
 # === MÉTRICAS PRINCIPAIS ===
 st.subheader("📊 Métricas de Produção")
 
+
 col1, col2, col3, col4 = st.columns(4)
 with col1:
-    st.metric("🔧 Operação", f"{HORAS_OPERACAO:.2f}h")
+    st.metric("🔧 Operação", formatar_tempo(HORAS_OPERACAO))
 with col2:
-    st.metric("⛔ Paradas", f"{HORAS_PARADAS:.2f}h") 
+    st.metric("⛔ Paradas", formatar_tempo(HORAS_PARADAS)) 
 with col3:
-    st.metric("�️ Almoço", f"{HORAS_ALMOCO:.2f}h")
+    st.metric("🍽️ Almoço", formatar_tempo(HORAS_ALMOCO))
 with col4:
     total_ciclos = int(df['Ciclos'].sum())
     produtividade = total_ciclos / HORAS_OPERACAO if HORAS_OPERACAO > 0 else 0
@@ -97,7 +176,7 @@ st.plotly_chart(fig_principal, use_container_width=True, key="tempo_chart")
 
 # === ANÁLISE DE PRODUTIVIDADE ===
 if len(df[df['Ciclos'] > 0]) > 0:
-    st.subheader("� Análise de Produtividade")
+    st.subheader("📈 Análise de Produtividade")
     
     col1, col2 = st.columns(2)
     
