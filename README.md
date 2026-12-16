@@ -1,4 +1,11 @@
-# 📊 Análise de Dados Moroshima
+# 🏭 Painel Industrial Moroshima
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-C73535?style=for-the-badge&logo=streamlit&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-217346?style=for-the-badge)
+
+## 📋 Sobre o projeto
 
 Dashboard interativo desenvolvido em **Python + Streamlit** para análise de dados operacionais industriais, com foco em **produtividade, observações de turno e operadores (Prensa e Garra)**.
 
@@ -6,7 +13,7 @@ Este projeto foi estruturado com **boas práticas de engenharia de software**, s
 
 ---
 
-## 🚀 Funcionalidades
+## ✨ Funcionalidades
 
 * Upload de planilhas Excel (`.xlsx`)
 * Visualização do DataFrame carregado
@@ -22,7 +29,7 @@ Este projeto foi estruturado com **boas práticas de engenharia de software**, s
 
 ---
 
-## 🗂️ Estrutura do Projeto
+## 🗂️ Estrutura do projeto
 
 ```
 moroshima_app/
@@ -106,7 +113,7 @@ O app será aberto automaticamente no navegador.
 
 ---
 
-## 📊 Tecnologias Utilizadas
+## 🛠️ Tecnologias
 
 * **Python 3.10+**
 * **Streamlit** – Interface e dashboard
@@ -127,7 +134,7 @@ O app será aberto automaticamente no navegador.
 
 ---
 
-## 📌 Próximas Melhorias (Roadmap)
+## 🔮 Próximas Melhorias (Roadmap)
 
 * Filtros globais por operador, hora e observação
 * Exportação dos dados filtrados
@@ -138,7 +145,13 @@ O app será aberto automaticamente no navegador.
 
 ---
 
-## 👨‍💻 Autor
+## 👨‍💻 Desenvolvedor
+
+**Cleverson dos Passos**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Cleverson10C-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cleverson10C)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-www.cleversondev.com.br-0F766E?style=for-the-badge)](https://www.cleversondev.com.br/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Cleverson%20dos%20Passos-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/cleverson-dos-passos/)
 
 Projeto desenvolvido por **Cleverson Passos**
 
