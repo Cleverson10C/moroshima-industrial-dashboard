@@ -12,9 +12,16 @@
 
 ## 📋 Sobre o projeto
 
-Dashboard interativo desenvolvido em **Python + Streamlit** para análise de dados operacionais industriais, com foco em **produtividade, observações de turno e operadores (Prensa e Garra)**.
+O **Painel Industrial Moroshima** transforma registros de turno em informações sobre a distribuição das ocorrências e a atividade dos operadores.
 
-Este projeto foi estruturado com **boas práticas de engenharia de software**, separando responsabilidades em módulos e permitindo fácil manutenção, evolução e uso como **portfólio profissional**.
+### Como funciona na prática
+
+1. Envie uma planilha Excel com os registros de operação. O painel limpa os dados, verifica as colunas esperadas e mostra uma prévia dos registros.
+2. Escolha as visualizações na barra lateral para acompanhar ocorrências por hora, tipos de observação e atividade dos operadores.
+
+### Como o projeto é construído
+
+O Streamlit exibe a aplicação, o pandas prepara os dados e o Plotly cria os gráficos interativos.
 
 ---
 
