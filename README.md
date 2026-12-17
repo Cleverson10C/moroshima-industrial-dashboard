@@ -1,5 +1,10 @@
 # 🏭 Painel Industrial Moroshima
 
+<p align="center">
+  <a href="docs/images/industrial.webp"><img src="docs/images/industrial.webp" alt="Dashboard Streamlit de análise operacional industrial" width="47%"></a>
+  <a href="docs/images/industrial-distribuicao.webp"><img src="docs/images/industrial-distribuicao.webp" alt="Gráfico de distribuição das observações de turno no Dashboard Industrial" width="47%"></a>
+</p>
+
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-C73535?style=for-the-badge&logo=streamlit&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
