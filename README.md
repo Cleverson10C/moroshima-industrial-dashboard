@@ -43,25 +43,20 @@ O Streamlit exibe a aplicação, o pandas prepara os dados e o Plotly cria os gr
 
 ## 🗂️ Estrutura do projeto
 
+```text
+moroshima-industrial-dashboard/
+├── app.py              # Painel Streamlit e upload da planilha
+├── data/               # Importação e preparação dos registros de turno
+│   └── data_loader.py  # Leitura e limpeza dos dados
+├── charts/             # Visualizações do painel industrial
+│   └── charts.py       # Gráficos de ocorrências, observações e operadores
+├── utils/              # Funções auxiliares compartilhadas
+│   └── helpers.py      # Validação de colunas e formatação de datas
+├── docs/               # Arquivos de apoio à documentação
+│   └── images/         # Capturas do painel exibidas no README
+├── requirements.txt    # Dependências do projeto
+└── README.md           # Documentação do projeto
 ```
-moroshima_app/
-│
-├── app.py                  # Arquivo principal (Streamlit UI)
-│
-├── data/
-│   └── data_loader.py      # Leitura e limpeza de dados
-│
-├── charts/
-│   └── charts.py           # Gráficos e visualizações
-│
-├── utils/
-│   └── helpers.py          # Validações e funções auxiliares
-│
-├── requirements.txt        # Dependências do projeto
-└── README.md               # Documentação
-```
-
----
 
 ## 📥 Formato Esperado da Planilha
 
